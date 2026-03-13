@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getApp } from "@/lib/app";
-import { appIdpEntityId, appIdpRedirectUrl, appLoginUrl } from "@/lib/app";
+import { appIdpEntityId, appIdpRedirectUrl, appLoginUrl, appLogoutUrl } from "@/lib/app";
 import { INSECURE_PUBLIC_CERTIFICATE_CONTENT } from "@/lib/insecure-cert";
 
 export async function GET(
@@ -22,6 +22,7 @@ export async function GET(
     <md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat>
     <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="${appIdpRedirectUrl(app!)}"/>
     <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="${appLoginUrl(app!)}"/>
+    <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="${appLogoutUrl(app!)}"/>
   </md:IDPSSODescriptor>
 </md:EntityDescriptor>`,
     {

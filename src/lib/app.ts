@@ -30,20 +30,25 @@ function getBaseUrl(): string {
 }
 
 export function appIdpEntityId(app: App): string {
-  return `${getBaseUrl()}/apps/${app.id}`;
+  return `${getBaseUrl()}apps/${app.id}`;
 }
 
 export function appIdpRedirectUrl(app: App): string {
-  return `${getBaseUrl()}/apps/${app.id}/sso`;
+  return `${getBaseUrl()}apps/${app.id}/sso`;
 }
 
 export function appIdpMetadataUrl(app: App): string {
-  return `${getBaseUrl()}/apps/${app.id}/metadata`;
+  return `${getBaseUrl()}apps/${app.id}/metadata`;
 }
 
 export function appLoginUrl(app: App): string {
-  return `${getBaseUrl()}/apps/${app.id}/login`;
+  return `${getBaseUrl()}apps/${app.id}/login`;
 }
+
+export function appLogoutUrl(app: App): string {
+  return `${getBaseUrl()}apps/${app.id}/logout`;
+}
+
 
 export async function createApp(): Promise<string> {
   const id = `app_${ulid().toLowerCase()}`;
